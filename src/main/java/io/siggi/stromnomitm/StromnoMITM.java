@@ -97,7 +97,6 @@ public class StromnoMITM {
                 SimpleWebsocket socket = SimpleWebsocket.accept(request);
                 synchronized (sockets) {
                     sockets.add(socket);
-                    socket.send(WebSocketMessage.create("{\"connected\":true}"));
                     socket.addListener(new WebSocketListener() {
                         @Override
                         public void receivedMessage(SimpleWebsocket s, WebSocketMessage message) {
@@ -110,6 +109,8 @@ public class StromnoMITM {
                             }
                         }
                     });
+                    socket.useNonBlockingMode(5000L);
+                    socket.send(WebSocketMessage.create("{\"connected\":true}"));
                 }
             } else {
                 request.response.setContentType("text/plain; charset=utf-8");
