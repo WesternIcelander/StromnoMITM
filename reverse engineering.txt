@@ -1,0 +1,22 @@
+Initial login:
+
+GET https://api.stromno.com/v1/api/stream
+Authorization: LoginCode 123456
+
+Response:
+{
+  "write":       "wss://ramiel.pulsoid.net/write/4af3c094-8e54-40c7-929e-430104a94d80",
+  "listen":      "wss://ramiel.pulsoid.net/listen/4af3c094-8e54-40c7-929e-430104a94d80",
+  "average":     "wss://ramiel.pulsoid.net/avg/4af3c094-8e54-40c7-929e-430104a94d80",
+  "ramielToken": "4af3c094-8e54-40c7-929e-430104a94d80",
+  "httpWrite":   "https://ramiel.pulsoid.net/api/v1/data/4af3c094-8e54-40c7-929e-430104a94d80"
+}
+
+
+Client appears to only send POST data to the httpWrite endpoint, and seems to ignore the other parameters. However, login will fail if the other parameters are not present.
+
+POST https://ramiel.pulsoid.net/api/v1/data/4af3c094-8e54-40c7-929e-430104a94d80
+postdata:
+{"data":{"interval":1,"heartRate":88},"kind":"HEART","timestamp":1787589872919}
+
+
